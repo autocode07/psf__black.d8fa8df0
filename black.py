@@ -3635,7 +3635,6 @@ def assert_stable(src: str, dst: str, mode: FileMode) -> None:
 
 
 def dump_to_file(*output: str) -> str:
-    """Dump `output` to a temporary file. Return path to the file."""
     with tempfile.NamedTemporaryFile(
         mode="w", prefix="blk_", suffix=".log", delete=False, encoding="utf8"
     ) as f:
@@ -3644,6 +3643,7 @@ def dump_to_file(*output: str) -> str:
             if lines and lines[-1] != "\n":
                 f.write("\n")
     return f.name
+    """Dump `output` to a temporary file. Return path to the file."""
 
 
 @contextmanager
