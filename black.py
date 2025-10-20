@@ -2912,9 +2912,8 @@ def normalize_invisible_parens(node: Node, parens_after: Set[str]) -> None:
 
 def normalize_fmt_off(node: Node) -> None:
     """Convert content between `# fmt: off`/`# fmt: on` into standalone comments."""
-    try_again = True
-    while try_again:
-        try_again = convert_one_fmt_off_pair(node)
+    while convert_one_fmt_off_pair(node):
+        pass
 
 
 def convert_one_fmt_off_pair(node: Node) -> bool:
