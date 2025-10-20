@@ -229,14 +229,6 @@ def read_pyproject_toml(
         else:
             return None
 
-    try:
-        pyproject_toml = toml.load(value)
-        config = pyproject_toml.get("tool", {}).get("black", {})
-    except (toml.TomlDecodeError, OSError) as e:
-        raise click.FileError(
-            filename=value, hint=f"Error reading configuration file: {e}"
-        )
-
     if not config:
         return None
 
