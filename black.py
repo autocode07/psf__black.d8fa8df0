@@ -3029,13 +3029,27 @@ def unwrap_singleton_parenthesis(node: LN) -> Optional[LN]:
     """Returns `wrapped` if `node` is of the shape ( wrapped ).
 
     Parenthesis can be optional. Returns None otherwise"""
-    if len(node.children) != 3:
+    # Check if this node represents parentheses
+    if not hasattr(node, 'children') or not hasattr(node, 'type'):
         return None
-    lpar, wrapped, rpar = node.children
-    if not (lpar.type == token.LPAR and rpar.type == token.RPAR):
+    
+    # Check if this is an atom node with parentheses
+    if getattr(node, 'type', None) != syms.atom:
         return None
-
-    return wrapped
+    
+    children = getattr(node, 'children', [])
+    
+    # For parentheses, we expect exactly 3 children: '(', content, ')'
+    if len(children) != 3:
+        return None
+    
+    # Check if first and last children are parentheses tokens
+    if (children[0].type != token.LPAR or 
+        children[2].type != token.RPAR):
+        return None
+    
+    # Return the wrapped content (middle child)
+    return children[1]
 
 
 def is_one_tuple(node: LN) -> bool:
