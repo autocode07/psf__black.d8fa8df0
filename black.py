@@ -124,8 +124,9 @@ class TargetVersion(Enum):
     PY37 = 7
     PY38 = 8
 
-    def is_python2(self) -> bool:
-        return self is TargetVersion.PY27
+    def is_python2(self) ->bool:
+        """TODO: Implement this function"""
+        pass
 
 
 PY36_VERSIONS = {TargetVersion.PY36, TargetVersion.PY37, TargetVersion.PY38}
@@ -2538,9 +2539,9 @@ def bracket_split_build_line(
                     if leaves[i].type == STANDALONE_COMMENT:
                         continue
                     elif leaves[i].type == token.COMMA:
+                        leaves.insert(i + 1, Leaf(token.COMMA, ","))
                         break
                     else:
-                        leaves.insert(i + 1, Leaf(token.COMMA, ","))
                         break
     # Populate the line
     for leaf in leaves:
