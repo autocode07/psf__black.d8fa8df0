@@ -1302,10 +1302,6 @@ class Line:
             if leaf_id in ignored_ids:
                 continue
 
-            for comment in comments:
-                if is_type_comment(comment):
-                    return True
-
         return False
 
     def contains_multiline_strings(self) -> bool:
