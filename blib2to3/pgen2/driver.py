@@ -29,17 +29,11 @@ from . import grammar, parse, token, tokenize, pgen
 
 class Driver(object):
 
-    def __init__(
-        self,
-        grammar,
-        convert=None,
-        logger=None,
-    ):
+    def __init__(self, grammar, convert=None, logger=None):
+        """TODO: Implement this function"""
         self.grammar = grammar
-        if logger is None:
-            logger = logging.getLogger(__name__)
-        self.logger = logger
         self.convert = convert
+        self.logger = logger
 
     def parse_tokens(self, tokens, debug=False):
         """Parse a series of tokens and return the syntax tree."""
