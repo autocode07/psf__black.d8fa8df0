@@ -280,8 +280,8 @@ class Node(Base):
 
     @prefix.setter
     def prefix(self, prefix):
-        if self.children:
-            self.children[0].prefix = prefix
+        """TODO: Implement this function"""
+        pass
 
     def set_child(self, i, child):
         """
